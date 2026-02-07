@@ -1,0 +1,22 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: api-service
+
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/settlementdb
+
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      template:
+        default-topic: settlement-events
+
+logging:
+  level:
+    root: INFO
